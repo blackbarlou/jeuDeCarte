@@ -1,0 +1,78 @@
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# Fichiers générés par l'IDE Rider
+.idea/
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/dictionaries
+.idea/shelf/
+.idea/**/description.*
+.idea/modules.xml
+
+# User-specific Rider configurations
+.idea/**/misc.xml
+.idea/**/modules.xml
+.idea/**/modules.xml
+.idea/**/filetypes.xml
+.idea/vcs.xml
+.idea/**/shelf/
+.idea/gradle.xml
+
+# Build output directories
+bin/
+obj/
+
+# Assemblies générés
+*.dll
+*.exe
+*.so
+*.dylib
+*.class
+
+# Fichiers de logs
+*.log
+
+# Packages NuGet
+*.nupkg
+*.snupkg
+
+# Fichiers de verrouillage NuGet
+project.lock.json
+project.fragment.lock.json
+
+# Fichiers utilisateur Visual Studio
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.userprefs
+
+# Dossier du cache de Visual Studio
+.vscode/
+
+# Fichiers de débogage
+.vscode/*.log
+.vscode/*.tlog
+
+# Fichiers Mac
+.DS_Store
+
+# Fichiers spécifiques à Rider
+.idea/
+.idea_modules/
+.idea/libraries/
+.idea/shelf/
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/vcs.xml
+
+# Répertoires d'archives et de backup
+*.zip
+*.tar
+*.tar.gz
+*.bak
+*.tmp
