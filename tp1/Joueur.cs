@@ -1,0 +1,88 @@
+﻿namespace tp1;
+
+using System;
+using System.Collections.Generic;
+
+public class Joueur
+    {
+        // Champs privés
+        private string nom;
+        private string prenom;
+        private int id;
+        private List<Carte> main; // Liste de cartes représentant la main du joueur
+
+        // Constructeur
+        public Joueur(string nom, string prenom, int id)
+        {
+            this.nom = nom;
+            this.prenom = prenom;
+            this.id = id;
+            this.main = new List<Carte>();
+        }
+
+        // Propriétés pour accéder aux champs privés
+        public string Nom
+        {
+            get { return nom; }
+            set { nom = value; }
+        }
+
+        public string Prenom
+        {
+            get { return prenom; }
+            set { prenom = value; }
+        }
+
+        public int Id
+        {
+            get { return id; }
+            set { id = value; }
+        }
+
+        // Méthode pour afficher les informations du joueur
+        public override string ToString()
+        {
+            return $"Nom: {nom}\tPrénom: {prenom}\tID: {id}";
+        }
+
+        // Méthode pour afficher la main du joueur (liste de cartes)
+        public string AfficherMain()
+        {
+            string result = "";
+            foreach (Carte carte in main)
+            {
+                result += carte.ToString() + "\n"; // Utilisation de la méthode ToString de Carte
+            }
+            return result;
+        }
+
+        // Accéder à la main du joueur
+        public List<Carte> Main
+        {
+            get { return main; }
+        }
+
+        // Méthode pour récupérer une carte spécifique de la main du joueur
+        public Carte GetCarteDansMain(int index)
+        {
+            if (index >= 0 && index < main.Count)
+            {
+                return main[index];
+            }
+            throw new ArgumentOutOfRangeException("Index en dehors des limites de la main du joueur.");
+        }
+
+        // Méthode pour ajouter une carte à la main du joueur
+        public void AjouterCarteDansMain(Carte carte)
+        {
+            main.Add(carte);
+        }
+
+        // Méthode pour remplacer la main du joueur par une nouvelle liste de cartes
+        public void RemplacerMain(List<Carte> cartes)
+        {
+            main.Clear(); // Efface l'ancienne main
+            main.AddRange(cartes); // Ajoute les nouvelles cartes
+        }
+    }
+
