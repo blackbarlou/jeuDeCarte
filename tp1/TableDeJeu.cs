@@ -1,4 +1,4 @@
-﻿namespace tp1;
+namespace tp1;
 
 using System;
 using System.Collections.Generic;
@@ -17,7 +17,7 @@ public class TableDeJeu
         private Random random = new Random();
 
         /*****************************
-        MÉTHODE POUR DÉPOSER OU PIOCHER UNE CARTE
+        MÉTHODE ASYNCHRONE POUR DÉPOSER OU PIOCHER UNE CARTE 
         ******************************/
         public async Task DeposerCarteAsync(Carte carte, Joueur joueur, List<Carte> pioche, List<Carte> main)
         {
