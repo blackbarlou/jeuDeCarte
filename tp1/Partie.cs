@@ -6,8 +6,8 @@ using System.Linq;
 
 public class Partie : IPartie
     {
-        private List<Joueur> joueurs;          // Liste des joueurs
-        private List<Carte> pioche;            // Pioche de cartes
+        private List<Joueur> joueurs = new List<Joueur>();           // Liste des joueurs
+        private List<Carte> pioche = new List<Carte>();            // Pioche de cartes
         private Random rand;                  // Générateur de nombres aléatoires
         private int nombreJoueurs;            // Nombre de joueurs
         private int nombreCartes;             // Nombre de cartes à distribuer par joueur
@@ -91,23 +91,165 @@ public class Partie : IPartie
             return cartesDistribuees;
         }
 
+        Carte PaquetDeCartes = new Carte(CouleurCarte.Trèfle, TypeCarte.Quatre);
+        
         /****************************
          METHODE DISTRIBUTION DE CARTES
         *****************************/
         public void distribuerCartes()
         {
-            this.pioche = new Carte().creCarte();  // Remplir la pioche
-            MelangPch();
+             List<Carte> tp = new List<Carte>();
+            this.pioche = PaquetDeCartes.CreerPaquet();  // Remplir la pioche
+            /* MelangPch();
 
             for (int i = 0; i < this.nombreJoueurs; i++)
             {
                 Joueur joueur = coordonneesJoueur(i + 1);
                 joueurs.Add(joueur);
-                joueur.setMain(distrbCarRando(this.nombreCartes));
+                joueur.Main = distrbCarRando(this.nombreCartes);
+                joueur.setMain();
             }
 
             AfficherListeJoueurs();
             AfficherCartesJoueurs();
+            */
+            
+            switch (this.nombreJoueurs)
+            {
+
+                case 2:
+
+                    MelangPch();
+                    Console.WriteLine();
+                    //DONNEE JOUEUR 1
+                    joueurs = new List<Joueur>(2);
+                    joueurs.Add(coordonneesJoueur(1));
+
+                    if (joueurs[0] != null)
+                    {
+                        joueurs[0].Main = distrbCarRando(this.nombreCartes);
+                    }
+
+                    //DONNEE JOUEUR 2
+                    joueurs.Add(coordonneesJoueur(2));
+                    joueurs[1].Main = distrbCarRando(this.nombreCartes);
+
+                    //AFFICHE LISTE DE JOUEURS
+                    Console.WriteLine();
+                    Console.WriteLine("LISTE DES JOUEURS");
+                    Console.WriteLine(joueurs[0].ToString());
+                    Console.WriteLine(joueurs[1].ToString());
+                    Console.WriteLine();
+
+                    //AFFICHE LISTE DE CARTES
+                    Console.WriteLine("Liste de Cartes pour le Joueur (1)" + " " + joueurs[0].Nom + " " + joueurs[0].Prenom);
+                    Console.WriteLine(joueurs[0].AfficherMain());
+                    Console.WriteLine();
+                    Console.WriteLine("Liste de Cartes pour le Joueur (2)" + " " + joueurs[1].Nom + " " + joueurs[1].Prenom);
+                    Console.WriteLine(joueurs[1].AfficherMain());
+                    Console.WriteLine();
+
+                    break;
+
+
+                case 3:
+
+                    MelangPch();
+                    Console.WriteLine();
+                    //DONNEE JOUEUR 1
+                    joueurs = new List<Joueur>(3);
+                    joueurs.Add(coordonneesJoueur(1));
+
+                    if (joueurs[0] != null)
+                    {
+                        joueurs[0].Main = distrbCarRando(this.nombreCartes);
+                    }
+
+                    //DONNEE JOUEUR 2
+                    joueurs.Add(retourJoueur(2));
+                    joueurs[1].Main = (distrbCarRando(this.nombreCartes));
+
+
+                    //DONNEE JOUEUR 3
+                    joueurs.Add(retourJoueur(3));
+                    joueurs[2].Main = (distrbCarRando(this.nombreCartes));
+
+                    //AFFICHE LISTE DE JOUEURS
+                    Console.WriteLine();
+
+                    Console.WriteLine("LISTE DES JOUEURS");
+                    Console.WriteLine(joueurs[0].ToString());
+
+                    Console.WriteLine(joueurs[1].ToString());
+
+                    Console.WriteLine(joueurs[2].ToString());
+                    Console.WriteLine();
+
+
+                    //AFFICHE LISTE DE CARTES
+                    Console.WriteLine("Liste de Cartes pour le Joueur (1)" + " " + joueurs[0].Nom + " " + joueurs[0].Prenom);
+                    Console.WriteLine(joueurs[0].AfficherMain());  // distrbCarRando(8) ici permettre a ce ke ce soit juste le joueur ki entre le nombre souhaiter
+                    Console.WriteLine();
+                    Console.WriteLine("Liste de Cartes pour le Joueur (2)" + " " + joueurs[1].Nom + " " + joueurs[1].Prenom);
+                    Console.WriteLine(joueurs[1].AfficherMain());
+                    Console.WriteLine();
+                    Console.WriteLine("Liste de Cartes pour le Joueur (3)" + " " + joueurs[2].Nom + " " + joueurs[2].Prenom);
+                    Console.WriteLine(joueurs[2].AfficherMain());
+                    Console.WriteLine();
+                    break;
+
+                case 4:
+
+                    MelangPch();
+                    Console.WriteLine();
+                    //DONNEE JOUEUR 1
+                    joueurs = new List<Joueur>(4);
+
+                    joueurs.Add(coordonneesJoueur(1));
+                    if (joueurs[0] != null)
+                    {
+                        joueurs[0].Main = (distrbCarRando(this.nombreCartes));
+                    }
+
+                    //DONNEE JOUEUR 2
+                    joueurs.Add(retourJoueur(2));
+                    joueurs[1].Main = (distrbCarRando(this.nombreCartes));
+
+
+                    //DONNEE JOUEUR 3
+                    joueurs.Add(retourJoueur(3));
+                    joueurs[2].Main = (distrbCarRando(this.nombreCartes));
+
+                    //DONNEE JOUEUR 4
+                    joueurs.Add(retourJoueur(4));
+                    joueurs[3].Main = (distrbCarRando(this.nombreCartes));
+
+                    //AFFICHE LISTE DE JOUEURS
+                    Console.WriteLine();
+                    Console.WriteLine("LISTE DES JOUEURS");
+                    Console.WriteLine(joueurs[0].ToString());
+                    Console.WriteLine(joueurs[1].ToString());
+                    Console.WriteLine(joueurs[2].ToString());
+                    Console.WriteLine(joueurs[3].ToString());
+                    Console.WriteLine();
+
+
+                    //AFFICHE LISTE DE CARTES
+                    Console.WriteLine("Liste de Cartes pour le Joueur (1)" + " " + joueurs[0].Nom + " " + joueurs[0].Prenom);
+                    Console.WriteLine(joueurs[0].AfficherMain()); 
+                    Console.WriteLine();
+                    Console.WriteLine("Liste de Cartes pour le Joueur (2)" + " " + joueurs[1].Nom + " " + joueurs[1].Prenom);
+                    Console.WriteLine(joueurs[1].AfficherMain());
+                    Console.WriteLine();
+                    Console.WriteLine("Liste de Cartes pour le Joueur (3)" + " " + joueurs[2].Nom + " " + joueurs[2].Prenom);
+                    Console.WriteLine(joueurs[2].AfficherMain());
+                    Console.WriteLine();
+                    Console.WriteLine("Liste de Cartes pour le Joueur (4)" + " " + joueurs[3].Nom + " " + joueurs[3].Prenom);
+                    Console.WriteLine(joueurs[3].AfficherMain());
+                    Console.WriteLine();
+
+                    break;
+            }
         }
 
         /*****************************
@@ -118,10 +260,10 @@ public class Partie : IPartie
         {
             Joueur joueurTeste = coordonneesJoueur(numro);
 
-            while (joueurs.Any(j => j.getId() == joueurTeste.getId()))
+            while (joueurs.Any(j => j.Id == joueurTeste.Id))
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"L'identifiant du joueur {joueurTeste.getNom()} {joueurTeste.getPreNom()} est déjà pris. Veuillez ressaisir.");
+                Console.WriteLine($"L'identifiant du joueur {joueurTeste.Nom} {joueurTeste.Prenom} est déjà pris. Veuillez ressaisir.");
                 Console.ResetColor();
                 joueurTeste = coordonneesJoueur(numro);
             }
@@ -132,59 +274,64 @@ public class Partie : IPartie
         /***********************
           METHODE DEMARRER LE JEU
          ***********************/
+        public List<Carte> DistribuerCartesAleatoires(int limite)
+        {
+            throw new NotImplementedException();
+        }
+
         public void DemarrerJeu()
         {
             this.pioche = melangPioch();
             int premierJoueurIndex = rand.Next(joueurs.Count);
             Joueur premierJoueur = joueurs[premierJoueurIndex];
 
-            Console.WriteLine($"Le premier joueur choisi au hasard est : {premierJoueur.getNom()} {premierJoueur.getPreNom()}");
+            Console.WriteLine($"Le premier joueur choisi au hasard est : {premierJoueur.Nom} {premierJoueur.Prenom}");
 
-            List<Joueur> ordreJoueurs = new List<Gamer>();
+            List<Joueur> ordreJoueurs = new List<Joueur>();
             ordreJoueurs.Add(premierJoueur);
 
             // Ajouter les autres joueurs dans l'ordre
             ordreJoueurs.AddRange(joueurs.Where(j => j != premierJoueur));
 
-            Enregistrer enregistrement = new Enregistrer();
+            TableDeJeu tableDeJeu = new TableDeJeu();
 
             // Boucle principale du jeu
             while (true)
             {
                 foreach (Joueur joueurCourant in ordreJoueurs)
                 {
-                    if (joueurCourant.getMain().All(carte => carte == null))
+                    if (joueurCourant.Main.All(carte => carte == null))
                     {
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine("\nFIN DU JEU");
-                        Console.WriteLine($"Dernière carte déposée : {enregistrement.dernierCpileDepo().toString()}");
+                        Console.WriteLine($"Dernière carte déposée : {tableDeJeu.DerniereCartePileDepot().ToString()}");
                         Console.ResetColor();
 
                         Console.ForegroundColor = ConsoleColor.Green;
-                        Console.WriteLine($"Le gagnant est : {joueurCourant.getNom()} {joueurCourant.getPreNom()} (ID: {joueurCourant.getId()})");
+                        Console.WriteLine($"Le gagnant est : {joueurCourant.Nom} {joueurCourant.Prenom} (ID: {joueurCourant.Id})");
                         Console.ResetColor();
 
                         return;
                     }
 
                     // Logique de dépôt de cartes
-                    if (enregistrement.tesDepot())
+                    if (tableDeJeu.EstDepotVide())
                     {
-                        enregistrement.CarteDepose += (sender, carte) =>
+                        tableDeJeu.CarteDeposee += (sender, carte) =>
                         {
-                            Console.WriteLine($"Carte déposée : {carte.valeur} de {carte.couleur}");
+                            Console.WriteLine($"Carte déposée : {carte.TypeCarte} de {carte.CouleurCarte}");
                         };
-                        enregistrement.DeposerCarte(joueurCourant.getCarte2Main(joueurCourant.getMain().Count - 1), joueurCourant, pioche, joueurCourant.getMain());
+                        tableDeJeu.DeposerCarteAsync(joueurCourant.GetCarteDansMain(joueurCourant.Main.Count - 1), joueurCourant, pioche, joueurCourant.Main);
                     }
                     else
                     {
-                        Carte carte = enregistrement.ChoiceCarte(joueurCourant.getMain());
+                        Carte carte = tableDeJeu.ChoisirCarte(joueurCourant.Main);
                         if (pioche.All(c => c == null))
                         {
-                            pioche = enregistrement.getDpo();
+                            pioche = tableDeJeu.RecupererDepot();
                         }
 
-                        enregistrement.DeposerCarte(carte, joueurCourant, pioche, joueurCourant.getMain());
+                        tableDeJeu.DeposerCarteAsync(carte, joueurCourant, pioche, joueurCourant.Main);
                     }
                 }
             }
@@ -198,7 +345,7 @@ public class Partie : IPartie
             Console.WriteLine("\nLISTE DES JOUEURS");
             foreach (var joueur in joueurs)
             {
-                Console.WriteLine(joueur.toString());
+                Console.WriteLine(joueur.ToString());
             }
         }
 
@@ -209,8 +356,8 @@ public class Partie : IPartie
         {
             foreach (var joueur in joueurs)
             {
-                Console.WriteLine($"Liste de Cartes pour le Joueur {joueur.getNom()} {joueur.getPreNom()}:");
-                Console.WriteLine(joueur.afichLisCart());
+                Console.WriteLine($"Liste de Cartes pour le Joueur {joueur.Nom} {joueur.Prenom}:");
+                Console.WriteLine(joueur.AfficherMain());
                 Console.WriteLine();
             }
         }

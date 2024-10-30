@@ -9,7 +9,7 @@ public class Joueur
         private string nom;
         private string prenom;
         private int id;
-        private List<Carte> main; // Liste de cartes représentant la main du joueur
+        private List<Carte> main { get; set; } // Liste de cartes représentant la main du joueur
 
         // Constructeur
         public Joueur(string nom, string prenom, int id)
@@ -60,6 +60,7 @@ public class Joueur
         public List<Carte> Main
         {
             get { return main; }
+            set => main = value; 
         }
 
         // Méthode pour récupérer une carte spécifique de la main du joueur
