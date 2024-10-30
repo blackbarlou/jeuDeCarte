@@ -100,19 +100,6 @@ public class Partie : IPartie
         {
              List<Carte> tp = new List<Carte>();
             this.pioche = PaquetDeCartes.CreerPaquet();  // Remplir la pioche
-            /* MelangPch();
-
-            for (int i = 0; i < this.nombreJoueurs; i++)
-            {
-                Joueur joueur = coordonneesJoueur(i + 1);
-                joueurs.Add(joueur);
-                joueur.Main = distrbCarRando(this.nombreCartes);
-                joueur.setMain();
-            }
-
-            AfficherListeJoueurs();
-            AfficherCartesJoueurs();
-            */
             
             switch (this.nombreJoueurs)
             {
