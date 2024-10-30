@@ -60,6 +60,7 @@ public class Joueur
         public List<Carte> Main
         {
             get { return main; }
+            set => Main = value;
         }
 
         // Méthode pour récupérer une carte spécifique de la main du joueur

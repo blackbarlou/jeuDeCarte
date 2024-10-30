@@ -92,7 +92,7 @@ public class TableDeJeu
         /*****************************
         MÉTHODE RETOURNANT LA DERNIÈRE CARTE DE LA PILE
         ******************************/
-        private Carte DerniereCartePileDepot()
+        public Carte DerniereCartePileDepot()
         {
             return pileDepot.LastOrDefault(c => c != null);
         }
