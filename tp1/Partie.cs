@@ -289,7 +289,7 @@ public class Partie : IPartie
                 {
                     if (joueurCourant.Main.All(carte => carte == null))
                     {
-                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.ForegroundColor = ConsoleColor.Cyan;
                         Console.WriteLine("\nFIN DU JEU");
                         Console.WriteLine($"Dernière carte déposée : {tableDeJeu.DerniereCartePileDepot().ToString()}");
                         Console.ResetColor();
@@ -297,7 +297,25 @@ public class Partie : IPartie
                         Console.ForegroundColor = ConsoleColor.Green;
                         Console.WriteLine($"Le gagnant est : {joueurCourant.Nom} {joueurCourant.Prenom} (ID: {joueurCourant.Id})");
                         Console.ResetColor();
-
+                        
+                        List<Joueur> JoueurRestant = new List<Joueur>();
+                        foreach (Joueur joueur in ordreJoueurs)
+                        {
+                            if (!joueur.Main.All(carte => carte == null))
+                            {
+                                //ajout des joueurs restant a la fin du jeu
+                                JoueurRestant.Add(joueur);
+                            }
+                        }
+                        int index = 2;
+                        foreach (var joueurRestantClassement in JoueurRestant.OrderBy(joueur => joueur.Main.Count).ToList())
+                        {
+                            Console.ForegroundColor = ConsoleColor.Blue;
+                             Console.WriteLine($"Le joueur  : {joueurRestantClassement.Nom} a la position {index} il lui reste {joueurRestantClassement.Main.Count}");
+                             Console.ResetColor();
+                             // Incrémenter l'index à chaque itération
+                            index++;
+                        }
                         return;
                     }
 
