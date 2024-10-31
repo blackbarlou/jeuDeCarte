@@ -18,7 +18,7 @@ public class Menu
             "Saisissez le nombre de cartes entre 2 et 8 : ", 
             2, 
             8, 
-            "Le nombre de cartes doit être un entier valide entre 2 et 8."
+            "Le nombre de cartes doit être un entier valide entre 2 et 8. "
         );
 
         Partie partie = new Partie(nombreJoueurs, nombreCartes);

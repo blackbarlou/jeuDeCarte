@@ -13,7 +13,7 @@ public class Automate : IAutomate
             Carte carteChoisie = moi.Main.FirstOrDefault(c => c.TypeCarte == TypeCarte.As || c.TypeCarte == TypeCarte.Roi); 
             if (carteChoisie != null)
             {
-                moi.AjouterCarteDansMain(carteChoisie);
+                moi.AjouterCarteDansMain(carteChoisie); 
                 return;
             }
         }
