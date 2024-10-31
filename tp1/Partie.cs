@@ -1,4 +1,4 @@
-﻿namespace tp1;
+﻿﻿namespace tp1;
 
 using System;
 using System.Collections.Generic;
@@ -272,8 +272,70 @@ public class Partie : IPartie
             int premierJoueurIndex = rand.Next(joueurs.Count);
             Joueur premierJoueur = joueurs[premierJoueurIndex];
 
-            Console.WriteLine($"Le premier joueur choisi au hasard est : {premierJoueur.Nom} {premierJoueur.Prenom}");
+             Console.WriteLine("Voulez-vous attribuer une technique de jeux à un joueur : 1 pour Oui, 0 pour Non");
+            
+            int choix;
+            while (true)
+            {
+                if (!int.TryParse(Console.ReadLine(), out choix) || (choix != 1 && choix != 0))
+                {
+                    Console.WriteLine("Veuillez entrer 1 pour Oui ou 0 pour Non.");
+                    continue; // Redemande à l'utilisateur de saisir un choix valide
+                }
+                break; // Sort de la boucle si le choix est valide
+            }
 
+            if (choix == 1)
+            {
+                Console.WriteLine("Veuillez choisir le joueur à qui attribuer l'automate ou technique de jeu");
+                int indexJoueur = 1;
+                foreach (Joueur joueur in joueurs)
+                {
+                    Console.WriteLine($"{indexJoueur} : {joueur.ToString()}");
+                    indexJoueur++;
+                }
+                
+                int choixJoueur;
+                while (true)
+                {
+                    if (!int.TryParse(Console.ReadLine(), out choixJoueur) || choixJoueur < 1 || choixJoueur > joueurs.Count)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Erreur de choix du joueur, veuillez réessayer.");
+                        Console.ResetColor();
+                        continue; // Redemande à l'utilisateur de saisir un choix valide
+                    }
+                    break; // Sort de la boucle si le choix est valide
+                }
+                
+                premierJoueur = joueurs[choixJoueur - 1]; // Ajuste l'index pour la liste zéro-indexée
+                Console.WriteLine("Veuillez choisir l'automate ou technique de jeu à attribuer au joueur");
+                
+                int indexEnum = 1;
+                foreach (EnumAutomate automate in Enum.GetValues(typeof(EnumAutomate)))
+                {
+                    Console.WriteLine($"{indexEnum} : {automate}");
+                    indexEnum++;
+                }
+
+                int choixAutomate;
+                while (true)
+                {
+                    if (!int.TryParse(Console.ReadLine(), out choixAutomate) || choixAutomate < 1 || choixAutomate > Enum.GetValues(typeof(EnumAutomate)).Length)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Erreur de choix de l'automate, veuillez réessayer.");
+                        Console.ResetColor();
+                        continue; // Redemande à l'utilisateur de saisir un choix valide
+                    }
+                    break; // Sort de la boucle si le choix est valide
+                }
+                
+                Console.WriteLine($"Le joueur choisi est :  {premierJoueur.Nom} {premierJoueur.Prenom} avec une technique de jeux {(EnumAutomate)Enum.GetValues(typeof(EnumAutomate)).GetValue(choixAutomate - 1)}");
+            }else{Console.WriteLine($"Le premier joueur choisi au hasard est : {premierJoueur.Nom} {premierJoueur.Prenom}");}
+            
+            
+            
             List<Joueur> ordreJoueurs = new List<Joueur>();
             ordreJoueurs.Add(premierJoueur);
 
