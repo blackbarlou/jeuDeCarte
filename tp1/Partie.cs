@@ -23,9 +23,10 @@ public class Partie : IPartie
         }
 
         /*****************************
-         MÉTHODE MÉLANGEANT LES CARTES
+        MÉTHODE MÉLANGEANT LES CARTES
         DE LA PILE DE PIOCHE
          ******************************/
+        // Mélange la pile de pioche en sélectionnant aléatoirement chaque carte pour la réorganiser dans un ordre différent.
         public List<Carte> melangPioch()
         {
             List<Carte> tempPioche = new List<Carte>();
@@ -42,10 +43,11 @@ public class Partie : IPartie
             return tempPioche;
         }
 
-         /*****************************
+          /*****************************
         MÉTHODE: ENREGISTRANT LES COORDONNÉES
          D'UN JOUEUR
         ******************************/
+        // Enregistre les informations (nom, prénom, ID) d'un joueur et vérifie la validité de l'ID saisi.
         public Joueur coordonneesJoueur(int joueurNum)
         {
             Console.WriteLine($"Entrer le Nom du joueur {joueurNum}:");
@@ -67,10 +69,11 @@ public class Partie : IPartie
             }
         }
 
-        /**********************************
-        MÉTHODE POUR DISTRIBUTION ALÉATOIRE 
-         DES CARTES AUX JOUEURS
+       /**********************************
+         MÉTHODE POUR DISTRIBUTION ALÉATOIRE 
+        DES CARTES AUX JOUEURS
         ***********************************/
+         // Distribue un nombre spécifié de cartes, sélectionnées aléatoirement, depuis la pioche aux joueurs.
         public List<Carte> distrbCarRando(int limit)
         {
             // Limite : nombre de cartes souhaité entre 2 et 8
@@ -93,9 +96,10 @@ public class Partie : IPartie
 
         Carte PaquetDeCartes = new Carte(CouleurCarte.Trèfle, TypeCarte.Quatre);
         
-       /****************************
+        /****************************
          MÉTHODE POUR DISTRIBUER LES CARTES AUX JOUEURS
-        *****************************/
+      *****************************/
+        // Distribue des cartes aux joueurs et affiche les mains des joueurs.
         public void distribuerCartes()
         {
              List<Carte> tp = new List<Carte>();
@@ -240,9 +244,10 @@ public class Partie : IPartie
         }
 
         /*****************************
-         METHODE RETOURNANT UN JOUEUR 
-         DONT L IDENTIFIANT EST VALIDE
+        METHODE RETOURNANT UN JOUEUR 
+        DONT L IDENTIFIANT EST VALIDE
         ******************************/
+        // Vérifie si l'identifiant du joueur est unique, en demandant un nouvel identifiant en cas de doublon.
         public Joueur retourJoueur(int numro)
         {
             Joueur joueurTeste = coordonneesJoueur(numro);
