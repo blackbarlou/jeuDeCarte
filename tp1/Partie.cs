@@ -23,8 +23,8 @@ public class Partie : IPartie
         }
 
         /*****************************
-         METHODE MELANGEANT LES CARTES
-              DE LA PILE DE PIOCHE
+         MÉTHODE MÉLANGEANT LES CARTES
+        DE LA PILE DE PIOCHE
          ******************************/
         public List<Carte> melangPioch()
         {
@@ -42,10 +42,10 @@ public class Partie : IPartie
             return tempPioche;
         }
 
-        /*****************************
-         METHODE:PRENANT LES COORDONNEES
-                   DU JOUEUR
-         ******************************/
+         /*****************************
+        MÉTHODE: ENREGISTRANT LES COORDONNÉES
+         D'UN JOUEUR
+        ******************************/
         public Joueur coordonneesJoueur(int joueurNum)
         {
             Console.WriteLine($"Entrer le Nom du joueur {joueurNum}:");
@@ -68,8 +68,8 @@ public class Partie : IPartie
         }
 
         /**********************************
-         METHODE POUR DISTRIBUTION ALEATOIRE 
-                    DE CARTES
+        MÉTHODE POUR DISTRIBUTION ALÉATOIRE 
+         DES CARTES AUX JOUEURS
         ***********************************/
         public List<Carte> distrbCarRando(int limit)
         {
@@ -93,8 +93,8 @@ public class Partie : IPartie
 
         Carte PaquetDeCartes = new Carte(CouleurCarte.Trèfle, TypeCarte.Quatre);
         
-        /****************************
-         METHODE DISTRIBUTION DE CARTES
+       /****************************
+         MÉTHODE POUR DISTRIBUER LES CARTES AUX JOUEURS
         *****************************/
         public void distribuerCartes()
         {
