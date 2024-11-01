@@ -39,7 +39,7 @@ public class Joueur
             set { id = value; }
         }
 
-        // Méthode pour afficher les informations du joueur
+        // Méthode pour afficher les informations de base du joueur (nom, prénom et ID).
         public override string ToString()
         {
             return $"Nom: {nom}\tPrénom: {prenom}\tID: {id}";
@@ -56,14 +56,15 @@ public class Joueur
             return result;
         }
 
-        // Accéder à la main du joueur
+        // Propriété pour accéder directement à la main du joueur en tant que liste de cartes.
         public List<Carte> Main
         {
             get { return main; }
             set => main = value; 
         }
 
-        // Méthode pour récupérer une carte spécifique de la main du joueur
+        // Méthode pour obtenir une carte spécifique de la main en fonction de son index.
+        // Vérifie que l'index est dans les limites de la liste et retourne la carte correspondante.
         public Carte GetCarteDansMain(int index)
         {
             if (index >= 0 && index < main.Count)
