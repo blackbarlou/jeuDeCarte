@@ -1,0 +1,8 @@
+/* Groupe N12 TP1.
+ * Page de garde suivie du diagramme de classe  deposee sur la partie Travail de notre portail
+ * Membres du Groupe :
+ *              Jean Thierry Lalong :       LALJ01379200
+ *              Luciano Arex Ngougni :      NGOL69260500
+ *              Nurudeen Abiola Fashola :   NURA25349801
+ */
+ 
