@@ -1,5 +1,15 @@
-﻿namespace tp1;
+﻿/* Groupe N12 TP1.
+ * Membres du Groupe :
+ *              Jean Thierry Lalong :       LALJ01379200
+ *              Luciano Arex Ngougni :      NGOL69260500
+ *              Nurudeen Abiola Fashola :   NURA25349801
+ */
+namespace tp1;
 
+/**
+ * cette classe represente le menu de notre jeu
+ * Ce menu sera appele dans la classe pincipale de notre projet
+ */
 public class Menu
 {
     public static void AfficherMenu()
