@@ -1,5 +1,14 @@
 ﻿namespace tp1;
-
+/* Groupe N12 TP1.
+ * Membres du Groupe :
+ *              Jean Thierry Lalong :       LALJ01379200
+ *              Luciano Arex Ngougni :      NGOL69260500
+ *              Nurudeen Abiola Fashola :   NURA25349801
+ */
+/**
+ * cette classe represente une carte.
+ * Nous allons ici implementer toutes les methodes propres a une carte
+ */
 public class Carte
 { 
     public CouleurCarte CouleurCarte { get; private set; }
