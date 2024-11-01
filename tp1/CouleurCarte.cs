@@ -1,6 +1,14 @@
-﻿namespace tp1;
+﻿/* Groupe N12 TP1.
+ * Membres du Groupe :
+ *              Jean Thierry Lalong :       LALJ01379200
+ *              Luciano Arex Ngougni :      NGOL69260500
+ *              Nurudeen Abiola Fashola :   NURA25349801
+ */
+namespace tp1;
 
-// CouleurCarte.cs
+/**
+ * cette enumeration represente les couleurs de nos cartes
+ */
 public enum CouleurCarte
 {
     Coeur,    // ♥
