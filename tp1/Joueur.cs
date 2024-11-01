@@ -1,8 +1,17 @@
-﻿namespace tp1;
+﻿/* Groupe N12 TP1.
+ * Membres du Groupe :
+ *              Jean Thierry Lalong :       LALJ01379200
+ *              Luciano Arex Ngougni :      NGOL69260500
+ *              Nurudeen Abiola Fashola :   NURA25349801
+ */
+namespace tp1;
 
 using System;
 using System.Collections.Generic;
 
+/**
+ * cette classe represente un joueur nous allons implementer ici toutes les methodes relatives aux joueurs
+ */
 public class Joueur
     {
         // Champs privés
